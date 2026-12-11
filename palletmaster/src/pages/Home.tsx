@@ -18,7 +18,7 @@ import Battle from '../containers/Battle';
 import SideBar from '../containers/SideBar';
 import Manual from './Manual';
 import Hidden from '@material-ui/core/Hidden';
-import { character } from '../modules/commonType';
+import type { character } from '../modules/commonType';
 
 const drawerWidth = 240;
 const useStyles = makeStyles((theme: Theme) =>

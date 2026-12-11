@@ -7,7 +7,7 @@ import TableCell from '@material-ui/core/TableCell';
 import TableHead from '@material-ui/core/TableHead';
 import TableRow from '@material-ui/core/TableRow';
 import TextField from '@material-ui/core/TextField';
-import { skill, character } from '../../modules/commonType';
+import type { skill, character } from '../../modules/commonType';
 
 type Props = {
     skills: skill[];

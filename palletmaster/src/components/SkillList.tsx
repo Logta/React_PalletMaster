@@ -3,7 +3,7 @@ import Hidden from '@material-ui/core/Hidden';
 import SkillListPC from './PC/SkillList_PC';
 import SkillListMobile from './Mobile/SkillList_Mobile';
 
-import { skill, character } from '../modules/commonType';
+import type { skill, character } from '../modules/commonType';
 
 type Props = {
     skills: skill[];

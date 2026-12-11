@@ -81,7 +81,7 @@ export default function SimpleTable(props: Props) {
         var promise = (str: string): Promise<string> => {
             return new Promise(function(resolve, reject) {
                 const skillValue = getSkillValue(str);
-                resolve(skillValue);
+                resolve(skillValue as string);
             });
         };
         promise(skillName)

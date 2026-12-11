@@ -1,6 +1,5 @@
-import * as firebase from 'firebase/app';
-import 'firebase/auth';
-require('dotenv').config();
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
 
 const config = {
     apiKey: process.env.REACT_APP_API_KEY,

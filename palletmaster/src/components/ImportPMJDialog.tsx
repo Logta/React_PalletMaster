@@ -10,7 +10,7 @@ import DialogTitle from '@material-ui/core/DialogTitle';
 import onSubmit from '../modules/importPMJ';
 import { createStyles, Theme, makeStyles } from '@material-ui/core/styles';
 
-import { character } from '../modules/commonType';
+import type { character } from '../modules/commonType';
 
 type Props = {
     open: boolean;

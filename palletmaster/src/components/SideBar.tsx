@@ -4,7 +4,7 @@ import Hidden from '@material-ui/core/Hidden';
 import SideBarPC from './PC/SideBar_PC';
 import SideBarMobile from './Mobile/SideBar_Mobile';
 
-import { character } from '../modules/commonType';
+import type { character } from '../modules/commonType';
 
 type Props = {
     setCharacter: (character: any) => void;

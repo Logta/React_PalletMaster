@@ -15,7 +15,7 @@
         "noEmit": true,
         "jsx": "preserve",
         "types": ["jest"],
-        "typeRoots": ["./types"]
+        "typeRoots": ["./types", "./node_modules/@types"]
     },
     "include": ["src", "character.d.ts"]
 }

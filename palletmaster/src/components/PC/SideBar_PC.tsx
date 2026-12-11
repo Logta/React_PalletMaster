@@ -18,7 +18,7 @@ import SampleIcon from '@material-ui/icons/Person';
 import ImportPMJ from '../ImportPMJDialog';
 import Divider from '@material-ui/core/Divider';
 
-import { character } from '../../modules/commonType';
+import type { character } from '../../modules/commonType';
 import sampleCharaData from '../../SampleCharacterData.json';
 
 type Props = {
