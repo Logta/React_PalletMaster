@@ -29,7 +29,7 @@ const idea = (skillValue: number): skill => ({
 });
 
 describe('Discordへの送信内容', () => {
-    const originalFetch = global.fetch;
+    const originalFetch = (global as any).fetch;
     let container: HTMLDivElement;
     let fetchMock: jest.Mock;
 
