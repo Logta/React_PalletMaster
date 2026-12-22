@@ -127,14 +127,18 @@ const Making: React.SFC<Props> = (props: Props) => {
 
     function handleNext() {
         const DEX = character.abilityValues.DEX;
+        // 割り振り済みのポイントは残し、DEXから決まる初期値だけを更新する
+        const dodge = character.skills.find(s => s.skillName === '回避');
+        const workValue = dodge == null ? 0 : dodge.skillWorkValue;
+        const interestValue = dodge == null ? 0 : dodge.skillInterestValue;
         const newCharacter = setSkill(
             {
                 skillName: '回避',
-                skillValue: DEX * 2,
+                skillValue: DEX * 2 + workValue + interestValue,
                 skillType: '戦闘',
                 skillUnique: true,
-                skillWorkValue: 0,
-                skillInterestValue: 0,
+                skillWorkValue: workValue,
+                skillInterestValue: interestValue,
                 defaultValue: DEX * 2,
             },
             character
@@ -146,10 +150,11 @@ const Making: React.SFC<Props> = (props: Props) => {
             ...newCharacter,
             characterInfos: {
                 ...newCharacter.characterInfos,
-                HP:
+                HP: Math.ceil(
                     (newCharacter.abilityValues.CON +
                         newCharacter.abilityValues.SIZ) /
-                    2,
+                        2
+                ),
                 MP: newCharacter.abilityValues.POW,
                 SAN: newCharacter.abilityValues.POW * 5,
             },

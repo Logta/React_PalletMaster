@@ -72,19 +72,19 @@ const setAbilityToDice = (character: character): character => {
 
     const newCharacter = JSON.parse(JSON.stringify(character));
 
-    newCharacter.abilityValues.STR = +ShakeNDNDice(itemNDN).result - 1;
-    const CON = +ShakeNDNDice(itemNDN).result - 1;
+    newCharacter.abilityValues.STR = +ShakeNDNDice(itemNDN).result;
+    const CON = +ShakeNDNDice(itemNDN).result;
     newCharacter.abilityValues.CON = CON;
-    const POW = +ShakeNDNDice(itemNDN).result - 1;
+    const POW = +ShakeNDNDice(itemNDN).result;
     newCharacter.abilityValues.POW = POW;
-    newCharacter.abilityValues.DEX = +ShakeNDNDice(itemNDN).result - 1;
-    newCharacter.abilityValues.APP = +ShakeNDNDice(itemNDN).result - 1;
-    newCharacter.abilityValues.EDU = +ShakeNDNDice(itemNDN).result + 3 - 1;
+    newCharacter.abilityValues.DEX = +ShakeNDNDice(itemNDN).result;
+    newCharacter.abilityValues.APP = +ShakeNDNDice(itemNDN).result;
+    newCharacter.abilityValues.EDU = +ShakeNDNDice(itemNDN).result + 3;
 
     itemNDN.count = 2;
-    const SIZ = +ShakeNDNDice(itemNDN).result + 6 - 1;
+    const SIZ = +ShakeNDNDice(itemNDN).result + 6;
     newCharacter.abilityValues.SIZ = SIZ;
-    newCharacter.abilityValues.INT = +ShakeNDNDice(itemNDN).result + 6 - 1;
+    newCharacter.abilityValues.INT = +ShakeNDNDice(itemNDN).result + 6;
 
     newCharacter.characterInfos.HP = Math.ceil((CON + SIZ) / 2);
     newCharacter.characterInfos.MP = POW;

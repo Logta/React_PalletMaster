@@ -72,17 +72,19 @@ const Ability: React.SFC<Props> = (props: Props) => {
         diceValue: '',
     });
 
-    function handleOpen() {
-        props.discordUrl !== '' ? sendBCDice(item) : setOpen(true);
+    // setItem の反映は次の描画になるため、送る内容は引数で受け取る
+    function handleOpen(info: Item) {
+        setItem(info);
+        props.discordUrl !== '' ? sendBCDice(info) : setOpen(true);
     }
 
-    const setItems = (ability: string, value: string): void => {
-        setItem({
+    const getItem = (ability: string, value: string): Item => {
+        return {
             name: ability,
             url: props.discordUrl,
             user: props.characterName,
             diceValue: value,
-        });
+        };
     };
 
     return (
@@ -169,11 +171,12 @@ const Ability: React.SFC<Props> = (props: Props) => {
                 color="primary"
                 className={classes.button}
                 onClick={(): void => {
-                    setItems(
-                        value,
-                        getAbilityValue(value, props.abilityValues, power)
+                    handleOpen(
+                        getItem(
+                            value,
+                            getAbilityValue(value, props.abilityValues, power)
+                        )
                     );
-                    handleOpen();
                 }}
             >
                 Send
