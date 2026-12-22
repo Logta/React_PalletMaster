@@ -81,17 +81,19 @@ const SANValue: React.SFC<PropsSAN> = (props: PropsSAN) => {
         diceValue: '',
     });
 
-    const setItems = (ability: string, value: string): void => {
-        setItem({
+    const getItem = (ability: string, value: string): Item => {
+        return {
             name: ability,
             url: props.discordUrl,
             user: props.characterName,
             diceValue: value,
-        });
+        };
     };
 
-    function handleOpen() {
-        props.discordUrl !== '' ? sendBCDice(item) : setOpen(true);
+    // setItem の反映は次の描画になるため、送る内容は引数で受け取る
+    function handleOpen(info: Item) {
+        setItem(info);
+        props.discordUrl !== '' ? sendBCDice(info) : setOpen(true);
     }
 
     return (
@@ -122,8 +124,7 @@ const SANValue: React.SFC<PropsSAN> = (props: PropsSAN) => {
                 color="primary"
                 className={classes.button}
                 onClick={(): void => {
-                    setItems('SANチェック', String(props.SAN));
-                    handleOpen();
+                    handleOpen(getItem('SANチェック', String(props.SAN)));
                 }}
             >
                 SAN Check
@@ -211,17 +212,19 @@ const SANIdea: React.SFC<PropsIdea> = (props: PropsIdea) => {
         diceValue: '',
     });
 
-    const setItems = (ability: string, value: string): void => {
-        setItem({
+    const getItem = (ability: string, value: string): Item => {
+        return {
             name: ability,
             url: props.discordUrl,
             user: props.characterName,
             diceValue: value,
-        });
+        };
     };
 
-    function handleOpen() {
-        props.discordUrl !== '' ? sendBCDice(item) : setOpen(true);
+    // setItem の反映は次の描画になるため、送る内容は引数で受け取る
+    function handleOpen(info: Item) {
+        setItem(info);
+        props.discordUrl !== '' ? sendBCDice(info) : setOpen(true);
     }
 
     return (
@@ -237,8 +240,7 @@ const SANIdea: React.SFC<PropsIdea> = (props: PropsIdea) => {
                     );
                     if (idea == null) return;
 
-                    setItems('アイデア', String(idea.skillValue));
-                    handleOpen();
+                    handleOpen(getItem('アイデア', String(idea.skillValue)));
                 }}
             >
                 Idea
